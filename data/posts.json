@@ -1,0 +1,38 @@
+[
+  {
+    "id": "post-1783335945251",
+    "title": "Testing Blog REST API Creation",
+    "content": "This blog post is automatically generated to verify our backend implementation works.",
+    "authorName": "Test Author",
+    "authorId": "user-1783335945101",
+    "category": "Verification Testing",
+    "createdDate": "2026-07-06T11:05:45.250Z"
+  },
+  {
+    "id": "post-1",
+    "title": "Getting Started with Node.js and Express.js",
+    "content": "Node.js is a powerful JavaScript runtime environment built on Chrome's V8 engine. Express.js is a minimal and flexible Node.js web application framework that provides a robust set of features for web and mobile applications. Together, they allow developers to build fast, scalable, and modular backend REST APIs.",
+    "authorName": "Jane Dev",
+    "authorId": "user-seeded-1",
+    "category": "Technology",
+    "createdDate": "2026-07-01T10:00:00.000Z"
+  },
+  {
+    "id": "post-2",
+    "title": "Mastering RESTful API Design",
+    "content": "Designing a RESTful API requires adhering to standard principles such as resource-based URIs, standard HTTP methods (GET, POST, PUT, DELETE), statelessness, and using correct HTTP status codes to communicate outcome. Good API design is crucial for developer experience and system maintainability.",
+    "authorName": "John Coder",
+    "authorId": "user-seeded-2",
+    "category": "Software Engineering",
+    "createdDate": "2026-07-03T14:30:00.000Z"
+  },
+  {
+    "id": "post-3",
+    "title": "Understanding JSON and File Databases",
+    "content": "For lightweight applications, prototyping, and school projects, using JSON file-based databases is a simple and quick way to achieve persistence without setting up complex database management systems like MongoDB or PostgreSQL. Atomic writes are critical to prevent data corruption during simultaneous read/write cycles.",
+    "authorName": "Jane Dev",
+    "authorId": "user-seeded-1",
+    "category": "Data Management",
+    "createdDate": "2026-07-05T09:15:00.000Z"
+  }
+]

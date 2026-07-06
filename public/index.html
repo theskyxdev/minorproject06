@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog API Console & Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Decorative background elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-grid"></div>
+
+  <header class="app-header">
+    <div class="container header-container">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Blog<span class="gradient-text">REST</span></span>
+      </div>
+      <div class="header-status">
+        <span class="status-indicator online"></span>
+        <span class="status-text">API Online</span>
+      </div>
+      <div class="header-actions">
+        <a href="/api-docs" class="btn btn-primary">
+          <span class="btn-icon">📖</span> Swagger Documentation
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1 class="hero-title">Blog RESTful API <span class="gradient-text">CRUD Engine</span></h1>
+      <p class="hero-subtitle">A high-performance, modular backend API built with Node.js and Express.js, featuring secure JWT authentication, query search/filter/pagination, and atomic local file storage.</p>
+    </section>
+
+    <!-- Stats Cards -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-posts">0</div>
+        <div class="stat-label">Total Articles</div>
+        <div class="stat-icon">📄</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-categories">0</div>
+        <div class="stat-label">Categories</div>
+        <div class="stat-icon">🏷️</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-authors">0</div>
+        <div class="stat-label">Registered Authors</div>
+        <div class="stat-icon">✍️</div>
+      </div>
+    </section>
+
+    <!-- Core Workspace Layout -->
+    <div class="workspace-layout">
+      <!-- Left side: Route Specifications -->
+      <section class="routes-section">
+        <div class="section-title-wrap">
+          <h2 class="section-title">API Routes Reference</h2>
+          <p class="section-desc">Supported REST endpoints and access policies.</p>
+        </div>
+
+        <div class="routes-list">
+          <!-- POST Register -->
+          <div class="route-item" onclick="selectRoute('POST', '/api/auth/register')">
+            <span class="badge badge-post">POST</span>
+            <span class="route-path">/api/auth/register</span>
+            <span class="route-auth">🔓 Public</span>
+            <div class="route-desc">Register a new author profile to write blog posts.</div>
+          </div>
+          <!-- POST Login -->
+          <div class="route-item" onclick="selectRoute('POST', '/api/auth/login')">
+            <span class="badge badge-post">POST</span>
+            <span class="route-path">/api/auth/login</span>
+            <span class="route-auth">🔓 Public</span>
+            <div class="route-desc">Log in as an author to receive a JWT access bearer token.</div>
+          </div>
+          <!-- GET Posts -->
+          <div class="route-item" onclick="selectRoute('GET', '/api/posts')">
+            <span class="badge badge-get">GET</span>
+            <span class="route-path">/api/posts</span>
+            <span class="route-auth">🔓 Public</span>
+            <div class="route-desc">Retrieve blog posts (Supports search, filter, and pagination).</div>
+          </div>
+          <!-- GET Single Post -->
+          <div class="route-item" onclick="selectRoute('GET', '/api/posts/{id}')">
+            <span class="badge badge-get">GET</span>
+            <span class="route-path">/api/posts/:id</span>
+            <span class="route-auth">🔓 Public</span>
+            <div class="route-desc">Retrieve a specific blog post using its unique identifier.</div>
+          </div>
+          <!-- POST Create Post -->
+          <div class="route-item" onclick="selectRoute('POST', '/api/posts', true)">
+            <span class="badge badge-post">POST</span>
+            <span class="route-path">/api/posts</span>
+            <span class="route-auth">🔒 Token Required</span>
+            <div class="route-desc">Create a new blog post. Current user is automatically saved as author.</div>
+          </div>
+          <!-- PUT Update Post -->
+          <div class="route-item" onclick="selectRoute('PUT', '/api/posts/{id}', true)">
+            <span class="badge badge-put">PUT</span>
+            <span class="route-path">/api/posts/:id</span>
+            <span class="route-auth">🔒 Token & Owner</span>
+            <div class="route-desc">Modify a post. Allowed only for the original author of the post.</div>
+          </div>
+          <!-- DELETE Delete Post -->
+          <div class="route-item" onclick="selectRoute('DELETE', '/api/posts/{id}', true)">
+            <span class="badge badge-delete">DELETE</span>
+            <span class="route-path">/api/posts/:id</span>
+            <span class="route-auth">🔒 Token & Owner</span>
+            <div class="route-desc">Delete a post. Allowed only for the original author of the post.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right side: Interactive Playgound / Terminal -->
+      <section class="playground-section">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Interactive API Playground</h2>
+          <p class="section-desc">Select a route or click below to trigger a live API request.</p>
+        </div>
+
+        <div class="playground-card">
+          <!-- Request Setup -->
+          <div class="playground-header">
+            <div class="request-row">
+              <select id="req-method" onchange="updatePayloadTemplate()">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+              <input type="text" id="req-url" value="/api/posts">
+              <button class="btn btn-accent" onclick="sendPlaygroundRequest()">Send Request</button>
+            </div>
+            <div class="auth-row">
+              <label for="req-token">JWT Bearer Token (Optional):</label>
+              <input type="text" id="req-token" placeholder="Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+            </div>
+          </div>
+
+          <!-- Request Payload -->
+          <div class="playground-body-editor">
+            <div class="editor-header">Request Body (JSON)</div>
+            <textarea id="req-body" placeholder="{}"></textarea>
+          </div>
+
+          <!-- Response Display -->
+          <div class="playground-response">
+            <div class="response-header">
+              <span>Response Console</span>
+              <span id="response-status" class="response-status"></span>
+            </div>
+            <pre class="response-output"><code id="response-code">// Click Send Request or select a route on the left to see results.</code></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Quick Start Guide -->
+    <section class="quickstart">
+      <h2 class="quickstart-title">Quick Start using Curl</h2>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('curl-register')">Register Author</button>
+        <button class="tab-btn" onclick="showTab('curl-login')">Login & Token</button>
+        <button class="tab-btn" onclick="showTab('curl-create')">Create Post</button>
+        <button class="tab-btn" onclick="showTab('curl-get')">Fetch with Filters</button>
+      </div>
+      <div class="tab-content" id="curl-register">
+        <pre><code>curl -X POST http://localhost:5000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "alexcode",
+    "password": "secure123Password",
+    "name": "Alex Dev"
+  }'</code></pre>
+      </div>
+      <div class="tab-content hidden" id="curl-login">
+        <pre><code>curl -X POST http://localhost:5000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "alexcode",
+    "password": "secure123Password"
+  }'</code></pre>
+      </div>
+      <div class="tab-content hidden" id="curl-create">
+        <pre><code>curl -X POST http://localhost:5000/api/posts \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN_HERE" \
+  -d '{
+    "title": "Mastering Javascript Promises",
+    "content": "A deep dive into asynchronous flows in ES6...",
+    "category": "Javascript"
+  }'</code></pre>
+      </div>
+      <div class="tab-content hidden" id="curl-get">
+        <pre><code>curl -X GET "http://localhost:5000/api/posts?category=Technology&search=Node&page=1&limit=5"</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 Blog REST API. Built with Node.js, Express.js and local atomic storage.</p>
+  </footer>
+
+  <script>
+    // Fetch and display API statistics
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/stats');
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('stat-posts').innerText = data.stats.postsCount;
+          document.getElementById('stat-categories').innerText = data.stats.categoriesCount;
+          document.getElementById('stat-authors').innerText = data.stats.usersCount;
+        }
+      } catch (err) {
+        console.error('Failed to fetch stats', err);
+      }
+    }
+
+    // Default request body templates
+    const templates = {
+      'POST:/api/auth/register': {
+        "username": "alexcode",
+        "password": "secure123Password",
+        "name": "Alex Dev"
+      },
+      'POST:/api/auth/login': {
+        "username": "alexcode",
+        "password": "secure123Password"
+      },
+      'POST:/api/posts': {
+        "title": "A Guide to REST API Architecture",
+        "content": "Designing high quality web services that scale cleanly with correct HTTP verbs...",
+        "category": "Software Architecture"
+      },
+      'PUT:/api/posts/{id}': {
+        "title": "Updated Article Title",
+        "content": "This content has been modified and updated via PUT request.",
+        "category": "Web Dev"
+      }
+    };
+
+    function selectRoute(method, path, requiresAuth) {
+      document.getElementById('req-method').value = method;
+      
+      // Handle dynamic ID paths
+      if (path.includes('{id}')) {
+        // Find first post to use its ID as placeholder
+        fetch('/api/posts?limit=1')
+          .then(res => res.json())
+          .then(data => {
+            const id = (data.data && data.data[0]) ? data.data[0].id : 'post-1';
+            document.getElementById('req-url').value = path.replace('{id}', id);
+          })
+          .catch(() => {
+            document.getElementById('req-url').value = path.replace('{id}', 'post-1');
+          });
+      } else {
+        document.getElementById('req-url').value = path;
+      }
+
+      // Set template
+      const key = `${method}:${path}`;
+      if (templates[key]) {
+        document.getElementById('req-body').value = JSON.stringify(templates[key], null, 2);
+      } else {
+        document.getElementById('req-body').value = '';
+      }
+
+      // Highlight token box if auth required
+      if (requiresAuth) {
+        document.getElementById('req-token').style.borderColor = '#7F00FF';
+        document.getElementById('req-token').focus();
+      } else {
+        document.getElementById('req-token').style.borderColor = '';
+      }
+    }
+
+    function updatePayloadTemplate() {
+      const method = document.getElementById('req-method').value;
+      const url = document.getElementById('req-url').value;
+      
+      // Clean path to match template key
+      let matchedPath = url;
+      if (url.includes('/posts/')) {
+        matchedPath = url.replace(/\/posts\/[^\/]+/, '/posts/{id}');
+      }
+      
+      const key = `${method}:${matchedPath}`;
+      if (templates[key]) {
+        document.getElementById('req-body').value = JSON.stringify(templates[key], null, 2);
+      } else {
+        document.getElementById('req-body').value = method === 'GET' || method === 'DELETE' ? '' : '{}';
+      }
+    }
+
+    async function sendPlaygroundRequest() {
+      const method = document.getElementById('req-method').value;
+      const url = document.getElementById('req-url').value;
+      const token = document.getElementById('req-token').value.trim();
+      const bodyText = document.getElementById('req-body').value.trim();
+
+      const options = {
+        method,
+        headers: {}
+      };
+
+      if (token) {
+        options.headers['Authorization'] = token.startsWith('Bearer ') ? token : `Bearer ${token}`;
+      }
+
+      if (method !== 'GET' && method !== 'DELETE') {
+        options.headers['Content-Type'] = 'application/json';
+        try {
+          if (bodyText) {
+            JSON.parse(bodyText); // Verify JSON
+            options.body = bodyText;
+          }
+        } catch (e) {
+          alert('Invalid JSON in Request Body!');
+          return;
+        }
+      }
+
+      const statusEl = document.getElementById('response-status');
+      const codeEl = document.getElementById('response-code');
+      
+      statusEl.className = 'response-status status-pending';
+      statusEl.innerText = 'Sending...';
+      codeEl.innerText = 'Connecting to server...';
+
+      try {
+        const response = await fetch(url, options);
+        const data = await response.json();
+        
+        // Update stats if mutating operation was successful
+        if (response.ok && method !== 'GET') {
+          loadStats();
+        }
+
+        // Set response UI status
+        statusEl.className = `response-status ${response.ok ? 'status-ok' : 'status-err'}`;
+        statusEl.innerText = `HTTP ${response.status} ${response.statusText}`;
+
+        // Set response text
+        codeEl.innerText = JSON.stringify(data, null, 2);
+
+        // Auto-fill token if logging in
+        if (response.ok && url === '/api/auth/login' && data.token) {
+          document.getElementById('req-token').value = data.token;
+          // Store token in localStorage
+          localStorage.setItem('blog_api_token', data.token);
+        }
+      } catch (err) {
+        statusEl.className = 'response-status status-err';
+        statusEl.innerText = 'Fetch Error';
+        codeEl.innerText = err.message || err;
+      }
+    }
+
+    // Tab switching for curl commands
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.remove('hidden');
+      event.target.classList.add('active');
+    }
+
+    // On Load
+    window.addEventListener('load', () => {
+      loadStats();
+      
+      // Auto-populate stored token
+      const storedToken = localStorage.getItem('blog_api_token');
+      if (storedToken) {
+        document.getElementById('req-token').value = storedToken;
+      }
+
+      // Initialize default code template
+      selectRoute('GET', '/api/posts');
+    });
+  </script>
+</body>
+</html>
